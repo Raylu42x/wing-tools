@@ -1,0 +1,10 @@
+[
+ {"usb": 1, "ch": 1, "name": "LEAD VOX", "dup": false, "src": "A 1"},
+ {"usb": 2, "ch": 2, "name": "BV 1", "dup": false, "src": "A 2"},
+ {"usb": 3, "ch": 3, "name": "BV 2", "dup": false, "src": "A 3"},
+ {"usb": 4, "ch": 4, "name": "NARRATOR", "dup": false, "src": "B 12"},
+ {"usb": 5, "ch": 9, "name": "KEYS L", "dup": false, "src": "A 33"},
+ {"usb": 6, "ch": 10, "name": "KEYS R", "dup": false, "src": "A 34"},
+ {"usb": 7, "ch": null, "name": "", "dup": false, "src": ""},
+ {"usb": 8, "ch": null, "name": "TALKBACK", "dup": false, "src": "LCL 8"}
+]
