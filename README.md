@@ -230,3 +230,7 @@ raised over a hundred.
   `--local-only` to keep it to the one computer.
 - The reboot fix and the "WING data" behaviour in Troubleshooting are what we observed on
   one console, not manufacturer guidance.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
