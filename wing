@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# wing - one short command for each of the tools in this folder.
+#
+#   ./wing dash                 live dashboard (open the address it prints)
+#   ./wing check                who is missing? listen 15 s and list every input
+#   ./wing rec [folder]         record every input to a new take folder
+#   ./wing names <file.snap>    name the inputs from a console snapshot
+#   ./wing scan <take folder>   look through a finished take for pops, clicks, clipping
+#   ./wing list                 list the audio devices this computer can see
+#
+# Anything after the command is passed straight to the tool, e.g. ./wing check -t 30
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "This needs 'uv' (it fetches Python and the audio libraries for you)."
+  echo "Install it with:   brew install uv"
+  echo "or:                curl -LsSf https://astral.sh/uv/install.sh | sh"
+  exit 1
+fi
+
+# Keep the computer awake for the long-running tools (macOS).
+awake=()
+if command -v caffeinate >/dev/null 2>&1; then awake=(caffeinate -i); fi
+
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  dash)   exec ${awake[@]+"${awake[@]}"} uv run wingdash.py "$@" ;;
+  check)  exec uv run wingcheck.py "$@" ;;
+  rec)
+    args=()
+    [ -f names.txt ] && args+=(-n names.txt)
+    # A first argument that is not an option is the folder to record into.
+    if [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; then args+=(-o "$1"); shift; fi
+    exec ${awake[@]+"${awake[@]}"} uv run wingrec.py ${args[@]+"${args[@]}"} "$@" ;;
+  names)  exec uv run wingsnap.py "$@" ;;
+  scan)   exec uv run popcheck.py "$@" ;;
+  list)   exec uv run wingrec.py --list ;;
+  help|-h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "Unknown command: $cmd"; echo; sed -n '4,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

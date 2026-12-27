@@ -1,0 +1,16 @@
+# Your own show's channel map: made by ./wing names, different for every console
+/channels.json
+/names.txt
+/channels.prev.json
+/names.prev.txt
+
+# Console snapshots and recordings do not belong in git
+*.snap
+*.wav
+
+# Local coordination file for people/agents working in this checkout
+/STATUS.md
+
+.DS_Store
+__pycache__/
+.venv/
